@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Retención Docente en Educación Básica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        /* Estilos personalizados para los sliders */
+        input[type=range] {
+            accent-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Encabezado del Dashboard -->
+    <header class="bg-slate-900 text-white p-6 shadow-md border-b-4 border-blue-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">Sistema Experto de Análisis Estadístico</h1>
+                <p class="text-slate-400 text-sm mt-1">Impacto de la Reestructuración Presupuestal en la Retención Docente (México)</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700 text-center">
+                    <span class="block text-xs text-slate-400 uppercase tracking-wider">Muestra Base (N)</span>
+                    <span class="font-bold text-lg text-blue-400">1,200</span>
+                </div>
+                <div class="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700 text-center">
+                    <span class="block text-xs text-slate-400 uppercase tracking-wider">Media Histórica (μ)</span>
+                    <span class="font-bold text-lg text-green-400">7.0%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Columna Izquierda: Módulo Teórico -->
+        <div class="lg:col-span-5 space-y-6">
+            
+            <!-- Planteamiento de Hipótesis -->
+            <section class="glass-panel p-5 rounded-xl shadow-sm">
+                <h2 class="text-lg font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    Planteamiento Estadístico
+                </h2>
+                <div class="space-y-3">
+                    <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                        <div class="font-semibold text-blue-800 mb-1">Hipótesis Nula (H₀)</div>
+                        <p class="text-sm text-slate-600">La tasa promedio de baja docente se mantiene en su nivel histórico. No hay un cambio real tras la reestructuración.</p>
+                        <div class="mt-2 font-mono text-xs bg-white py-1 px-2 rounded text-center font-bold text-blue-700">μ = 7.0%</div>
+                    </div>
+                    <div class="p-3 bg-orange-50 border border-orange-100 rounded-lg">
+                        <div class="font-semibold text-orange-800 mb-1">Hipótesis Alternativa (H₁)</div>
+                        <p class="text-sm text-slate-600">La tasa promedio de baja docente ha cambiado significativamente (aumentó o disminuyó) debido a los ajustes presupuestales.</p>
+                        <div class="mt-2 font-mono text-xs bg-white py-1 px-2 rounded text-center font-bold text-orange-700">μ ≠ 7.0%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Matriz de Errores -->
+            <section class="glass-panel p-5 rounded-xl shadow-sm">
+                <h2 class="text-lg font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    Riesgos de Decisión (Errores de Prueba)
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="border-l-4 border-red-500 bg-red-50 p-3 rounded-r-lg">
+                        <h3 class="font-bold text-red-700 text-sm mb-1">Error Tipo I (Falso Positivo)</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <strong>Rechazar H₀ siendo cierta.</strong><br>
+                            Concluir que hay una "crisis de renuncias" generando pánico, cuando en realidad las variaciones observadas fueron pura casualidad.
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-slate-500 bg-slate-100 p-3 rounded-r-lg">
+                        <h3 class="font-bold text-slate-700 text-sm mb-1">Error Tipo II (Falso Negativo)</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <strong>No rechazar H₀ siendo falsa.</strong><br>
+                            Concluir que "todo está normal", ignorando una verdadera fuga masiva de talento docente generada por el recorte.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-3 bg-indigo-50 border border-indigo-100 rounded-lg">
+                    <h3 class="font-bold text-indigo-800 text-sm mb-1 flex items-center justify-between">
+                        El Valor-p (p-value)
+                        <span class="text-xs font-mono bg-white px-2 py-0.5 rounded text-indigo-600">vs α</span>
+                    </h3>
+                    <p class="text-xs text-slate-700 mt-1">
+                        Es la probabilidad de obtener resultados tan extremos como los observados si la tasa de abandono siguiera siendo exactamente del 7%. Si es menor a nuestro límite de duda razonable (<strong>α</strong>), descartamos la coincidencia y declaramos un impacto real.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Columna Derecha: Simulador y Gráfico -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <section class="glass-panel p-5 rounded-xl shadow-sm">
+                <h2 class="text-xl font-semibold text-slate-900 mb-5 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Simulador de Prueba de Hipótesis
+                </h2>
+
+                <!-- Controles -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="space-y-2">
+                        <label class="flex justify-between text-sm font-medium text-slate-700">
+                            <span>Muestra (Escuelas, n)</span>
+                            <span id="val-n" class="font-bold text-blue-600">1200</span>
+                        </label>
+                        <input type="range" id="input-n" min="100" max="5000" step="50" value="1200" class="w-full">
+                        <div class="flex justify-between text-xs text-slate-400"><span>100</span><span>5000</span></div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="flex justify-between text-sm font-medium text-slate-700">
+                            <span>Tasa Observada (x̄)</span>
+                            <span id="val-p" class="font-bold text-blue-600">7.8%</span>
+                        </label>
+                        <input type="range" id="input-p" min="4" max="12" step="0.1" value="7.8" class="w-full">
+                        <div class="flex justify-between text-xs text-slate-400"><span>4%</span><span>12%</span></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Nivel Significancia (α)</label>
+                        <select id="input-alpha" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2">
+                            <option value="0.10">0.10 (Confiabilidad 90%)</option>
+                            <option value="0.05" selected>0.05 (Confiabilidad 95%)</option>
+                            <option value="0.01">0.01 (Confiabilidad 99%)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Resultados Matemáticos -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 text-center shadow-sm">
+                        <span class="block text-xs text-slate-500 font-medium uppercase tracking-wide">Puntuación Z (Z-Score)</span>
+                        <span id="out-z" class="block text-2xl font-bold text-slate-800 mt-1">0.00</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 text-center shadow-sm">
+                        <span class="block text-xs text-slate-500 font-medium uppercase tracking-wide">Valor P (P-Value)</span>
+                        <span id="out-pvalue" class="block text-2xl font-bold text-slate-800 mt-1">0.0000</span>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Distribución Normal -->
+                <div class="mb-6 bg-white border border-slate-200 rounded-lg p-2 relative h-[250px] w-full flex items-center justify-center overflow-hidden">
+                    <canvas id="bellCurve" class="w-full h-full"></canvas>
+                    
+                    <!-- Leyenda del Canvas -->
+                    <div class="absolute top-2 right-2 flex flex-col gap-1 bg-white/80 p-2 rounded border border-slate-200 text-[10px]">
+                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-red-200 border border-red-400"></div> Zona de Rechazo</div>
+                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-blue-50 border border-blue-400"></div> Zona de No Rechazo</div>
+                        <div class="flex items-center gap-1"><div class="w-3 h-0.5 bg-slate-800"></div> Dato Observado</div>
+                    </div>
+                </div>
+
+                <!-- Cuadro de Veredicto -->
+                <div id="verdict-box" class="p-5 rounded-xl border-2 transition-colors duration-300 bg-slate-50 border-slate-300">
+                    <div class="flex items-start gap-4">
+                        <div id="verdict-icon" class="p-2 rounded-full bg-slate-200 text-slate-500">
+                            <!-- Icono dinámico -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 id="verdict-title" class="font-bold text-lg text-slate-800 mb-1">Análisis Pendiente</h3>
+                            <p id="verdict-desc" class="text-sm text-slate-600">Modifica los valores para evaluar la hipótesis.</p>
+                            <p id="verdict-advice" class="text-xs text-slate-500 mt-2 italic"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Parámetros de la población constante
+        const H0_MEAN = 0.07; // 7%
+
+        // Elementos del DOM - Entradas
+        const elN = document.getElementById('input-n');
+        const elP = document.getElementById('input-p');
+        const elAlpha = document.getElementById('input-alpha');
+        
+        // Elementos del DOM - Textos
+        const valN = document.getElementById('val-n');
+        const valP = document.getElementById('val-p');
+        const outZ = document.getElementById('out-z');
+        const outPvalue = document.getElementById('out-pvalue');
+        
+        // Elementos del DOM - Veredicto
+        const verdictBox = document.getElementById('verdict-box');
+        const verdictIcon = document.getElementById('verdict-icon');
+        const verdictTitle = document.getElementById('verdict-title');
+        const verdictDesc = document.getElementById('verdict-desc');
+        const verdictAdvice = document.getElementById('verdict-advice');
+
+        // Contexto del Canvas
+        const canvas = document.getElementById('bellCurve');
+        const ctx = canvas.getContext('2d');
+
+        // Función de error aproximada para calcular probabilidad de la normal estándar
+        function normalCDF(x) {
+            const sign = x < 0 ? -1 : 1;
+            x = Math.abs(x) / Math.sqrt(2);
+            
+            // Aproximación de Abramowitz e Stegun (precisión de 1.5e-7)
+            const t = 1.0 / (1.0 + 0.3275911 * x);
+            const a1 =  0.254829592;
+            const a2 = -0.284496736;
+            const a3 =  1.421413741;
+            const a4 = -1.453152027;
+            const a5 =  1.061405429;
+            const erf = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+            
+            return 0.5 * (1.0 + sign * erf);
+        }
+
+        // Obtener valor Z crítico para pruebas de dos colas
+        function getZCrit(alpha) {
+            if (alpha == 0.10) return 1.645;
+            if (alpha == 0.05) return 1.960;
+            if (alpha == 0.01) return 2.576;
+            return 1.96;
+        }
+
+        // Función de densidad de probabilidad (PDF) para dibujar la campana
+        function standardNormalPDF(x) {
+            return (1 / Math.sqrt(2 * Math.PI)) * Math.exp(-0.5 * x * x);
+        }
+
+        function calculateAndRender() {
+            // Leer valores de entrada
+            const n = parseInt(elN.value);
+            const pObs = parseFloat(elP.value) / 100; // Convertir a decimal (ej 7.8 -> 0.078)
+            const alpha = parseFloat(elAlpha.value);
+            
+            // Actualizar etiquetas visuales de los sliders
+            valN.innerText = n.toLocaleString();
+            valP.innerText = (pObs * 100).toFixed(1) + '%';
+
+            // Cálculos Estadísticos (Prueba Z para una proporción)
+            // Error estándar = sqrt( p * (1-p) / n )
+            const standardError = Math.sqrt((H0_MEAN * (1 - H0_MEAN)) / n);
+            const zScore = (pObs - H0_MEAN) / standardError;
+            
+            // Valor P (Dos colas)
+            let pValue = 2 * (1 - normalCDF(Math.abs(zScore)));
+            
+            // Formatear salidas numéricas
+            outZ.innerText = zScore.toFixed(2);
+            outPvalue.innerText = pValue < 0.0001 ? "< 0.0001" : pValue.toFixed(4);
+
+            const zCrit = getZCrit(alpha);
+            const rejectH0 = pValue < alpha;
+
+            // Actualizar cuadro de veredicto
+            updateVerdictBox(rejectH0, alpha, pValue, zScore);
+
+            // Dibujar el gráfico
+            drawChart(zScore, zCrit);
+        }
+
+        function updateVerdictBox(reject, alpha, pvalue, z) {
+            // Reset clases
+            verdictBox.className = "p-5 rounded-xl border-2 transition-colors duration-300 shadow-sm";
+            verdictIcon.className = "p-2 rounded-full w-10 h-10 flex items-center justify-center shrink-0";
+            
+            if (reject) {
+                // Rechazo (Significativo) - Color Rojo/Alerta
+                verdictBox.classList.add("bg-red-50", "border-red-300");
+                verdictIcon.classList.add("bg-red-200", "text-red-700");
+                verdictIcon.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+                verdictTitle.innerText = "SE RECHAZA LA HIPÓTESIS NULA (H₀)";
+                verdictTitle.className = "font-bold text-lg text-red-700 mb-1";
+                verdictDesc.innerHTML = `Existe evidencia estadística robusta (<em>p</em> = ${pvalue.toFixed(4)}) para afirmar que la tasa de baja docente ha cambiado. La diferencia observada NO es fruto del azar.`;
+                verdictAdvice.innerText = "Recomendación para autoridades: Investigar inmediatamente las causas de esta variación en las escuelas. El presupuesto impactó la estructura docente.";
+            } else {
+                // No Rechazo (Normal) - Color Verde/OK
+                verdictBox.classList.add("bg-emerald-50", "border-emerald-300");
+                verdictIcon.classList.add("bg-emerald-200", "text-emerald-700");
+                verdictIcon.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+                verdictTitle.innerText = "NO SE RECHAZA LA HIPÓTESIS NULA (H₀)";
+                verdictTitle.className = "font-bold text-lg text-emerald-800 mb-1";
+                verdictDesc.innerHTML = `No hay evidencia suficiente para afirmar un cambio. La fluctuación actual al ${valP.innerText} se considera variación estadística normal.`;
+                verdictAdvice.innerText = "Recomendación para autoridades: Mantener monitoreo regular. La política de reestructuración no ha causado una anomalía demostrable en la plantilla general.";
+            }
+        }
+
+        function drawChart(obsZ, critZ) {
+            // Asegurar dimensiones nítidas
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * 2; // Para pantallas retina
+            canvas.height = rect.height * 2;
+            ctx.scale(2, 2);
+
+            const w = rect.width;
+            const h = rect.height;
+            const padding = 20;
+            const bottom = h - padding;
+            
+            ctx.clearRect(0, 0, w, h);
+
+            // Mapeo de coordenadas
+            const minZ = -4;
+            const maxZ = 4;
+            const maxPDF = 0.45; // peak es aprox 0.398
+
+            function getX(z) {
+                return padding + ((z - minZ) / (maxZ - minZ)) * (w - 2 * padding);
+            }
+            function getY(pdf) {
+                return bottom - (pdf / maxPDF) * (h - 2 * padding);
+            }
+
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(padding, bottom);
+            ctx.lineTo(w - padding, bottom);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Rellenar zonas de rechazo (Alpha)
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.2)'; // rojo suave
+            
+            // Cola Izquierda
+            ctx.beginPath();
+            ctx.moveTo(getX(minZ), bottom);
+            for(let z = minZ; z <= -critZ; z += 0.05) {
+                ctx.lineTo(getX(z), getY(standardNormalPDF(z)));
+            }
+            ctx.lineTo(getX(-critZ), bottom);
+            ctx.fill();
+
+            // Cola Derecha
+            ctx.beginPath();
+            ctx.moveTo(getX(critZ), bottom);
+            for(let z = critZ; z <= maxZ; z += 0.05) {
+                ctx.lineTo(getX(z), getY(standardNormalPDF(z)));
+            }
+            ctx.lineTo(getX(maxZ), bottom);
+            ctx.fill();
+
+            // Rellenar zona de aceptación (Azul muy tenue)
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.5)';
+            ctx.beginPath();
+            ctx.moveTo(getX(-critZ), bottom);
+            for(let z = -critZ; z <= critZ; z += 0.05) {
+                ctx.lineTo(getX(z), getY(standardNormalPDF(z)));
+            }
+            ctx.lineTo(getX(critZ), bottom);
+            ctx.fill();
+
+            // Dibujar la curva principal
+            ctx.beginPath();
+            for(let z = minZ; z <= maxZ; z += 0.05) {
+                if(z === minZ) ctx.moveTo(getX(z), getY(standardNormalPDF(z)));
+                else ctx.lineTo(getX(z), getY(standardNormalPDF(z)));
+            }
+            ctx.strokeStyle = '#3b82f6'; // Azul
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Líneas críticas discontinuas
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#ef4444'; // rojo
+            ctx.lineWidth = 1.5;
+            
+            ctx.beginPath();
+            ctx.moveTo(getX(-critZ), bottom);
+            ctx.lineTo(getX(-critZ), getY(standardNormalPDF(-critZ)));
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(getX(critZ), bottom);
+            ctx.lineTo(getX(critZ), getY(standardNormalPDF(critZ)));
+            ctx.stroke();
+            
+            ctx.setLineDash([]); // restaurar
+
+            // Marcar el punto Z Observado
+            const zDraw = Math.min(Math.max(obsZ, minZ), maxZ); // limitar al ancho visual
+            ctx.beginPath();
+            ctx.moveTo(getX(zDraw), bottom);
+            ctx.lineTo(getX(zDraw), padding / 2);
+            ctx.strokeStyle = '#0f172a'; // Oscuro
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Círculo en la observación
+            ctx.beginPath();
+            ctx.arc(getX(zDraw), getY(standardNormalPDF(zDraw)), 5, 0, 2 * Math.PI);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            
+            // Texto Z
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 12px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('Z = ' + obsZ.toFixed(2), getX(zDraw), padding / 2 - 5);
+
+            // Etiquetas eje X (0, -Zcrit, +Zcrit)
+            ctx.fillStyle = '#64748b';
+            ctx.font = '10px Inter';
+            ctx.fillText('0', getX(0), bottom + 15);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillText('-' + critZ.toFixed(2), getX(-critZ), bottom + 15);
+            ctx.fillText('+' + critZ.toFixed(2), getX(critZ), bottom + 15);
+        }
+
+        // EVENT LISTENERS
+        elN.addEventListener('input', calculateAndRender);
+        elP.addEventListener('input', calculateAndRender);
+        elAlpha.addEventListener('change', calculateAndRender);
+        
+        // Resize observer para que el canvas se adapte si cambia el tamaño de ventana
+        window.addEventListener('resize', calculateAndRender);
+
+        // Inicialización al cargar
+        calculateAndRender();
+    </script>
+</body>
+</html>
